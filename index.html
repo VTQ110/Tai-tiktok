@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tải video TikTok</title>
+<meta name="theme-color" content="#ffd23f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tải TikTok">
+<meta name="description" content="Dán link TikTok để tải video không logo, bản HD, nhạc MP3 hoặc ảnh slideshow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#14121a);--ink:light-dark(#14121a,#f6f1e6);--mute:light-dark(#5d5866,#b3adbd);--card:light-dark(#ffffff,#1f1c27);--line:light-dark(#e9e2d3,#2f2b3a);--acc:#ffd23f;--acc-ink:#14121a;--hot:#ff5a36;--ok:#1f9d6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--acc);color:var(--acc-ink);padding:34px 0 88px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.brand svg{flex:none}
+h1{font-size:clamp(32px,7vw,50px);line-height:1.05;margin:22px 0 10px;font-weight:800;letter-spacing:-.02em}
+.sub{margin:0;font-size:17px;max-width:34em}
+</style>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#14121a"/><path d="M17 8v13m0 0-5.5-5.5M17 21l5.5-5.5M10 26h14" stroke="#ffd23f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Tải TikTok
+    </div>
+    <h1>Dán link, tải video không logo</h1>
+    <p class="sub">Hỗ trợ video thường, bản HD, nhạc nền MP3 và bài đăng dạng ảnh. Không cần đăng nhập.</p>
+  </div>
+</header>
+
+<style>
+.box{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:14px;margin-top:-58px;box-shadow:6px 6px 0 var(--ink)}
+form{display:flex;gap:8px;flex-wrap:wrap}
+.field{flex:1 1 260px;display:flex;align-items:center;gap:6px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:0 6px 0 14px}
+.field input{flex:1;border:0;background:none;color:var(--ink);font-size:16px;height:52px;outline:none}
+.field:focus-within{border-color:var(--ink)}
+.ghost{border:0;background:none;color:var(--mute);font-weight:500;padding:8px 10px;border-radius:10px;min-height:44px}
+.ghost:hover{color:var(--ink);background:var(--line)}
+.go{flex:1 1 140px;height:56px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px}
+.go:disabled{opacity:.6;cursor:wait}
+.msg{margin:10px 4px 0;font-size:15px;min-height:1.5em;color:var(--mute)}
+.msg.err{color:var(--hot);font-weight:500}
+</style>
+<main class="wrap">
+  <section class="box">
+    <form id="f" novalidate>
+      <label class="field">
+        
+        <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="https://www.tiktok.com/@.../video/..." aria-label="Link TikTok">
+        <button type="button" class="ghost" id="paste">Dán</button>
+      </label>
+      <button class="go" id="go">Lấy video</button>
+    </form>
+    <p class="msg" id="msg" role="status">Mẹo: trong app TikTok bấm Chia sẻ → Sao chép liên kết.</p>
+  </section>
+
+<style>
+#result{margin-top:26px}
+.res{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px}
+@media(max-width:560px){.res{grid-template-columns:minmax(0,1fr)}.cover{width:min(220px,100%);margin:0 auto}}
+.cover{aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--line);position:relative;max-height:360px}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.dur{position:absolute;right:8px;bottom:8px;background:#000a;color:#fff;font-size:13px;padding:2px 8px;border-radius:8px}
+.who{display:flex;align-items:center;gap:10px}
+.who img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--line)}
+.who b{display:block;line-height:1.2}
+.who span{color:var(--mute);font-size:14px}
+.cap{margin:12px 0;font-size:15px;max-height:7.5em;overflow:auto;overflow-wrap:anywhere}
+.stats{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:14px;margin-bottom:14px}
+.stats b{color:var(--ink)}
+.dl{display:grid;gap:8px}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 16px;border-radius:14px;text-decoration:none;font-weight:700;border:1.5px solid var(--ink);color:var(--ink);background:var(--card)}
+.btn small{font-weight:500;color:var(--mute)}
+.btn.main{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn.main small{color:#14121acc}
+.btn:hover{transform:translateY(-1px)}
+.btn.busy{opacity:.6;pointer-events:none}
+.tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tools .ghost{border:1.5px solid var(--line)}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:16px}
+.imgs a{position:relative;display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--line)}
+.imgs img{width:100%;height:100%;object-fit:cover}
+.imgs span{position:absolute;left:6px;bottom:6px;background:#000b;color:#fff;font-size:13px;padding:2px 8px;border-radius:8px}
+.manual{background:var(--card);border:2px solid var(--hot);border-radius:16px;padding:14px;margin-top:10px}.manual p{margin:10px 0 0;font-size:15px}
+.skel{height:240px;border-radius:20px;background:linear-gradient(90deg,var(--line),var(--card),var(--line));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+</style>
+  <section id="result" aria-live="polite"></section>
+
+<style>
+.hist{margin:36px 0 10px}
+.hist-h{display:flex;justify-content:space-between;align-items:center}
+h2{font-size:20px;margin:0}
+.hist ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.hist li button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px;color:var(--ink)}
+.hist li img{width:44px;height:60px;object-fit:cover;border-radius:8px;flex:none;background:var(--line)}
+.hist li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.hist li small{display:block;color:var(--mute)}
+.empty{color:var(--mute);font-size:15px;margin:8px 0 0}
+</style>
+  <section class="hist" id="histBox">
+    <div class="hist-h"><h2>Đã tải gần đây</h2><button class="ghost" id="clear" type="button">Xoá</button></div>
+    <ul id="hist"></ul>
+  </section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:34px 0}
+.how div{border-top:3px solid var(--ink);padding-top:10px}
+.how b{display:block;font-size:17px}
+.how p{margin:4px 0 0;color:var(--mute);font-size:15px}
+footer{border-top:1.5px solid var(--line);padding:18px 0 40px;color:var(--mute);font-size:14px}
+</style>
+  <section class="how" aria-label="Cách dùng">
+    <div><b>Sao chép link</b><p>Mở video trong TikTok, bấm Chia sẻ rồi Sao chép liên kết.</p></div>
+    <div><b>Dán và lấy</b><p>Dán vào ô phía trên và bấm Lấy video. Link rút gọn vt.tiktok.com cũng được.</p></div>
+    <div><b>Chọn bản tải</b><p>Không logo, HD, có logo, nhạc MP3 hoặc từng ảnh của bài slideshow.</p></div>
+  </section>
+</main>
+<footer><div class="wrap">Chỉ tải nội dung bạn có quyền sử dụng và ghi nguồn tác giả khi đăng lại. Trang dùng dịch vụ tra cứu miễn phí tikwm.com và không lưu video của bạn.</div></footer>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const form = $("f"), input = $("url"), msg = $("msg"), out = $("result"), go = $("go");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const KEY = "ttdl-history-v1";
+
+function say(text, err) { msg.textContent = text; msg.className = "msg" + (err ? " err" : ""); }
+function fmtNum(n) { if (n == null) return "–"; return n >= 1e6 ? (n / 1e6).toFixed(1).replace(".0", "") + "M" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(".0", "") + "K" : String(n); }
+function fmtSize(b) { return b ? (b / 1048576).toFixed(1) + " MB" : ""; }
+function fmtDur(s) { s = s | 0; return s ? Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") : ""; }
+function extractLink(t) { const m = String(t).match(/https?:\/\/[^\s]*tiktok\.com\/[^\s]+/i); return m ? m[0] : ""; }
+const API = "https://www.tikwm.com";
+const abs = (u) => !u ? null : u.startsWith("//") ? "https:" + u : u.startsWith("/") ? API + u : u;
+// Nút tải: link gốc + tên file mong muốn (gắn vào data-*)
+function dlAttr(u, name, ext) { return `href="${esc(u)}" data-name="${esc(name)}" data-ext="${ext}" target="_blank" rel="noopener noreferrer"`; }
+const safeName = (s) => String(s || "tiktok").replace(/[\\/:*?"<>|#%&{}$!'@+`=\n\r\t]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80) || "tiktok";
+
+async function getInfo(link) {
+  const r = await fetch(API + "/api/?" + new URLSearchParams({ url: link, hd: "1" }));
+  if (r.status === 429) throw new Error("Máy chủ đang bận, đợi vài giây rồi thử lại nhé");
+  if (!r.ok) throw new Error("Máy chủ tra cứu trả lỗi " + r.status);
+  const j = await r.json();
+  if (j.code !== 0 || !j.data) throw new Error(/parsing/i.test(j.msg || "") ? "Không đọc được link này — video có thể riêng tư hoặc đã bị xoá" : (j.msg || "Không lấy được video"));
+  const d = j.data;
+  return {
+    id: d.id, title: d.title || "", cover: abs(d.origin_cover || d.cover), duration: d.duration || 0,
+    author: d.author ? { name: d.author.nickname, handle: d.author.unique_id, avatar: abs(d.author.avatar) } : null,
+    stats: { plays: d.play_count, likes: d.digg_count, comments: d.comment_count },
+    play: abs(d.play), hdplay: abs(d.hdplay), wmplay: abs(d.wmplay), size: d.size, hdsize: d.hd_size, wmsize: d.wm_size,
+    music: abs(d.music || d.music_info?.play), musicTitle: d.music_info?.title || "",
+    images: Array.isArray(d.images) ? d.images.map(abs) : [],
+  };
+}
+
+// Tải về: thử lấy file rồi lưu kèm tên; nếu trình duyệt chặn thì mở file ở tab mới để lưu tay
+async function save(a) {
+  const url = a.href, name = safeName(a.dataset.name) + "." + a.dataset.ext;
+  a.classList.add("busy"); say("Đang tải " + name + "…");
+  try {
+    const r = await fetch(url, { referrerPolicy: "no-referrer" });
+    if (!r.ok) throw new Error(r.status);
+    const blob = await r.blob();
+    const obj = URL.createObjectURL(blob);
+    const t = document.createElement("a"); t.href = obj; t.download = name; document.body.appendChild(t); t.click(); t.remove();
+    setTimeout(() => URL.revokeObjectURL(obj), 60000);
+    say("Xong! File đã được lưu vào mục Tải về (Downloads).");
+  } catch {
+    showManual(url);
+  } finally { a.classList.remove("busy"); }
+}
+function showManual(url) {
+  say("Trình duyệt không cho tải thẳng. Bấm nút bên dưới để mở file rồi lưu.", true);
+  let m = $("manual");
+  if (!m) { m = document.createElement("div"); m.id = "manual"; m.className = "manual"; (out.querySelector(".dl") || out).after(m); }
+  m.innerHTML = `<a class="btn main" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Mở file để lưu</a>
+    <p>Khi file mở ra: <b>Android</b> — bấm ⋮ → Tải xuống. <b>iPhone</b> — bấm nút Chia sẻ → Lưu video (hoặc Lưu vào Tệp).</p>`;
+  m.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function loadHist() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }
+function saveHist(list) { try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 10))); } catch {} }
+function addHist(link, d) {
+  const list = loadHist().filter((x) => x.link !== link);
+  list.unshift({ link, title: d.title || "Video TikTok", author: d.author?.handle || "", cover: d.cover, t: Date.now() });
+  saveHist(list); drawHist();
+}
+function drawHist() {
+  const list = loadHist();
+  $("hist").innerHTML = list.length ? list.map((x, i) =>
+    `<li><button type="button" data-i="${i}"><img src="${esc(x.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span>${esc(x.title)}<small>@${esc(x.author)}</small></span></button></li>`).join("")
+    : `<li class="empty">Chưa có gì. Video bạn lấy sẽ hiện ở đây.</li>`;
+  $("clear").hidden = !list.length;
+}
+
+function render(d) {
+  const base = (d.author?.handle ? d.author.handle + " " : "") + (d.title || d.id || "tiktok");
+  const name = base.slice(0, 60);
+  const btns = [];
+  if (d.images.length) {
+    // bài đăng dạng ảnh
+  } else {
+    if (d.hdplay && d.hdplay !== d.play) btns.push(`<a class="btn main" ${dlAttr(d.hdplay, name + " HD", "mp4")}>Tải HD không logo <small>${fmtSize(d.hdsize)}</small></a>`);
+    if (d.play) btns.push(`<a class="btn ${btns.length ? "" : "main"}" ${dlAttr(d.play, name, "mp4")}>Tải không logo <small>${fmtSize(d.size)}</small></a>`);
+    if (d.wmplay) btns.push(`<a class="btn" ${dlAttr(d.wmplay, name + " logo", "mp4")}>Tải bản có logo <small>${fmtSize(d.wmsize)}</small></a>`);
+  }
+  if (d.music) btns.push(`<a class="btn" ${dlAttr(d.music, d.musicTitle || name, "mp3")}>Tải nhạc MP3 <small>${esc((d.musicTitle || "").slice(0, 28))}</small></a>`);
+
+  const imgs = d.images.length ? `<div class="imgs">${d.images.map((u, i) =>
+    `<a ${dlAttr(u, name + " " + (i + 1), "jpg")} aria-label="Tải ảnh ${i + 1}"><img src="${esc(u)}" alt="Ảnh ${i + 1}" loading="lazy" referrerpolicy="no-referrer"><span>Tải ảnh ${i + 1}</span></a>`).join("")}</div>` : "";
+
+  out.innerHTML = `<article class="res">
+    <div class="cover"><img src="${esc(d.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">${d.duration ? `<span class="dur">${fmtDur(d.duration)}</span>` : ""}</div>
+    <div>
+      ${d.author ? `<div class="who"><img src="${esc(d.author.avatar)}" alt="" referrerpolicy="no-referrer"><div><b>${esc(d.author.name)}</b><span>@${esc(d.author.handle)}</span></div></div>` : ""}
+      <p class="cap">${esc(d.title) || "<i>Không có chú thích</i>"}</p>
+      <div class="stats"><span><b>${fmtNum(d.stats.plays)}</b> lượt xem</span><span><b>${fmtNum(d.stats.likes)}</b> thích</span><span><b>${fmtNum(d.stats.comments)}</b> bình luận</span></div>
+      ${d.images.length ? `<p class="cap"><b>Bài đăng gồm ${d.images.length} ảnh</b> — bấm vào từng ảnh để tải.</p>` : ""}
+      <div class="dl">${btns.join("")}</div>
+      <div class="tools"><button class="ghost" type="button" id="copyCap">Sao chép chú thích</button><button class="ghost" type="button" id="again">Tải video khác</button></div>
+    </div>
+  </article>${imgs}`;
+
+  out.querySelectorAll(".dl a, .imgs a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); save(a); }));
+  $("copyCap").addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText(d.title || ""); e.target.textContent = "Đã sao chép"; } catch { e.target.textContent = "Không sao chép được"; }
+  });
+  $("again").addEventListener("click", () => { input.value = ""; out.innerHTML = ""; input.focus(); say("Dán link TikTok tiếp theo."); });
+}
+
+async function lookup(link) {
+  go.disabled = true; go.textContent = "Đang lấy…";
+  say("Đang tìm video…");
+  out.innerHTML = `<div class="skel" aria-hidden="true"></div>`;
+  try {
+    const d = await getInfo(link);
+    render(d); addHist(link, d);
+    say(d.images.length ? "Đã tìm thấy bài đăng ảnh." : "Đã tìm thấy video. Chọn bản muốn tải.");
+  } catch (e) {
+    out.innerHTML = ""; say(e instanceof TypeError ? "Không kết nối được máy chủ tra cứu. Kiểm tra mạng rồi thử lại." : (e.message || "Không lấy được video. Kiểm tra lại link nhé."), true);
+  } finally {
+    go.disabled = false; go.textContent = "Lấy video";
+  }
+}
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const link = extractLink(input.value.trim());
+  if (!link) { say("Link chưa đúng. Hãy dán link dạng tiktok.com/… hoặc vt.tiktok.com/…", true); input.focus(); return; }
+  input.value = link; lookup(link);
+});
+
+$("paste").addEventListener("click", async () => {
+  try {
+    const t = await navigator.clipboard.readText();
+    const link = extractLink(t);
+    if (link) { input.value = link; lookup(link); } else { input.value = t; say("Trong bộ nhớ tạm không có link TikTok.", true); }
+  } catch { input.focus(); say("Trình duyệt không cho đọc bộ nhớ tạm — hãy nhấn giữ ô nhập và chọn Dán.", true); }
+});
+
+input.addEventListener("paste", () => setTimeout(() => { const l = extractLink(input.value); if (l) { input.value = l; lookup(l); } }, 0));
+
+$("hist").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  const x = loadHist()[+b.dataset.i]; if (!x) return;
+  input.value = x.link; scrollTo({ top: 0, behavior: "smooth" }); lookup(x.link);
+});
+$("clear").addEventListener("click", () => { saveHist([]); drawHist(); });
+
+drawHist();
+const shared = new URLSearchParams(location.search).get("url");
+if (shared && extractLink(shared)) { input.value = extractLink(shared); lookup(input.value); }
+}
+</script>
+</body>
+</html>

@@ -145,9 +145,14 @@ function fmtSize(b) { return b ? (b / 1048576).toFixed(1) + " MB" : ""; }
 function fmtDur(s) { s = s | 0; return s ? Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") : ""; }
 function extractLink(t) { const m = String(t).match(/https?:\/\/[^\s]*tiktok\.com\/[^\s]+/i); return m ? m[0] : ""; }
 const API = "https://www.tikwm.com";
+// Trên Netlify: đi qua máy chủ riêng (/api/...). Trên GitHub Pages: gọi thẳng tikwm.
+const PROXY = !/github\.io$/.test(location.hostname) && location.protocol.startsWith("http");
 const abs = (u) => !u ? null : u.startsWith("//") ? "https:" + u : u.startsWith("/") ? API + u : u;
 // Nút tải: link gốc + tên file mong muốn (gắn vào data-*)
-function dlAttr(u, name, ext, alt) { return `href="${esc(u)}" data-name="${esc(name)}" data-ext="${ext}"${alt ? ` data-alt="${esc(alt)}"` : ""} target="_blank" rel="noopener noreferrer"`; }
+function dlAttr(u, name, ext, alt) {
+  if (PROXY) return `href="${esc("/api/dl?" + new URLSearchParams({ u, alt: alt || "", name: safeName(name), ext }))}" data-proxy="1"`;
+  return `href="${esc(u)}" data-name="${esc(name)}" data-ext="${ext}"${alt ? ` data-alt="${esc(alt)}"` : ""} target="_blank" rel="noopener noreferrer"`;
+}
 const safeName = (s) => String(s || "tiktok").replace(/[\\/:*?"<>|#%&{}$!'@+`=\n\r\t]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80) || "tiktok";
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -156,18 +161,23 @@ async function getInfo(link) {
   for (let i = 0; i < 4; i++) {          // tikwm miễn phí: 1 lượt/giây, đôi khi lỗi tạm → thử lại
     if (i) { say("Máy chủ đang bận, thử lại lần " + (i + 1) + "…"); await wait(1500 * i); }
     try {
-      const r = await fetch(API + "/api/?" + new URLSearchParams({ url: link, hd: "1" }));
-      if (r.status === 429 || r.status >= 500) { last = "busy"; continue; }
-      if (!r.ok) { last = "Máy chủ tra cứu trả lỗi " + r.status; continue; }
-      j = await r.json();
+      const r = PROXY
+        ? await fetch("/api/info?" + new URLSearchParams({ url: link }))
+        : await fetch(API + "/api/?" + new URLSearchParams({ url: link, hd: "1" }));
+      if (!PROXY && r.status === 403) { last = "blocked"; break; }
+      if (r.status === 429) { last = "busy"; continue; }
+      j = await r.json().catch(() => null);
+      if (!j) { last = r.status >= 500 ? "busy" : "Máy chủ tra cứu trả lỗi " + r.status; continue; }
+      if (PROXY && /^upstream|^network/.test(j.msg || "")) { last = "busy"; j = null; break; }
     } catch (e) { last = "net"; continue; }
     if (j.code === 0 && j.data) break;
-    last = j.msg || ""; j = null;
+    last = j.msg || ""; j = null; if (PROXY && !/limit/i.test(last)) break;
   }
   if (!j) {
     if (last === "net") throw new TypeError("net");
+    if (last === "blocked") throw new Error("Dịch vụ tra cứu tikwm đang chặn mạng của bạn (lỗi 403). Thử đổi sang 4G/Wi-Fi khác, hoặc dùng bản chạy qua máy chủ riêng.");
     if (last === "busy" || /limit/i.test(last)) throw new Error("Máy chủ tra cứu đang quá tải, đợi khoảng 10 giây rồi bấm Lấy video lại nhé");
-    if (/parsing|failed|not ?found|unavailable/i.test(last)) throw new Error("Không đọc được link này. Kiểm tra lại: video phải ở chế độ Công khai và chưa bị xoá. Nếu đúng rồi, đợi một lát rồi thử lại.");
+    if (/parsing|failed|not ?found|unavailable|invalid/i.test(last)) throw new Error("Không đọc được link này. Kiểm tra lại: video phải ở chế độ Công khai và chưa bị xoá. Nếu đúng rồi, đợi một lát rồi thử lại.");
     throw new Error(last || "Không lấy được video");
   }
   const d = j.data;
@@ -252,7 +262,10 @@ function render(d) {
     </div>
   </article>${imgs}`;
 
-  out.querySelectorAll(".dl a, .imgs a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); save(a); }));
+  out.querySelectorAll(".dl a, .imgs a").forEach((a) => a.addEventListener("click", (e) => {
+    if (a.dataset.proxy) { say("Đang tải… Trên iPhone bấm Tải về khi được hỏi; file nằm trong ứng dụng Tệp → Tải về."); return; }
+    e.preventDefault(); save(a);
+  }));
   $("copyCap").addEventListener("click", async (e) => {
     try { await navigator.clipboard.writeText(d.title || ""); e.target.textContent = "Đã sao chép"; } catch { e.target.textContent = "Không sao chép được"; }
   });
